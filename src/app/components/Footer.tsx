@@ -20,9 +20,9 @@ export function Footer() {
   const navigate = useNavigate();
 
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: TikTokIcon, href: "#", label: "TikTok" },
+    { icon: Facebook, href: "https://www.facebook.com/share/1CEZdYse54/?mibextid=wwXIfr", label: "Facebook" },
+    { icon: Instagram, href: "https://www.instagram.com/terra.vie6000?igsh=OHpjcmdteHJoY2Z5&utm_source=qr", label: "Instagram" },
+    { icon: TikTokIcon, href: "https://www.tiktok.com/@terravie6?_r=1&_t=ZS-95X8UGGVjBl", label: "TikTok" },
   ];
 
   const handleNavigate = (path: string) => {

@@ -56,10 +56,34 @@ export function Contact() {
 
             <div className="space-y-8">
               {[
-                { icon: MapPin, title: "Siège Social", content: "Ziguinchor, HLM", color: "text-emerald-500" },
-                { icon: Phone, title: "Téléphone", content: "+221 77 180 29 49", color: "text-amber-500" },
-                { icon: Mail, title: "Email Direct", content: "contact@terravie.sn", color: "text-blue-500" },
-                { icon: Clock, title: "Disponibilité", content: "Lun - Ven: 08:00 - 18:00", color: "text-purple-500" },
+                { 
+                  icon: MapPin, 
+                  title: "Siège Social", 
+                  content: "Ziguinchor, HLM", 
+                  href: "https://www.google.com/maps/search/?api=1&query=Ziguinchor+HLM",
+                  color: "text-emerald-500" 
+                },
+                { 
+                  icon: Phone, 
+                  title: "Téléphone", 
+                  content: "+221 77 180 29 49", 
+                  href: "tel:+221771802949",
+                  color: "text-amber-500" 
+                },
+                { 
+                  icon: Mail, 
+                  title: "Email Direct", 
+                  content: "contact@terravie.sn", 
+                  href: "mailto:contact@terravie.sn",
+                  color: "text-blue-500" 
+                },
+                { 
+                  icon: Clock, 
+                  title: "Disponibilité", 
+                  content: "Lun - Ven: 08:00 - 18:00", 
+                  href: null,
+                  color: "text-purple-500" 
+                },
               ].map((item, index) => (
                 <motion.div
                   key={item.title}
@@ -67,15 +91,33 @@ export function Contact() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 * index, duration: 0.5 }}
-                  className="flex items-center gap-6 group cursor-pointer"
                 >
-                  <div className={`w-14 h-14 rounded-2xl bg-white shadow-sm border border-[var(--terravie-green)]/5 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg ${item.color.replace('text', 'bg').replace('500', '50')}`}>
-                    <item.icon size={22} className={item.color} />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-[var(--terravie-green-light)] uppercase tracking-[0.2em] mb-1">{item.title}</h4>
-                    <p className="text-base font-bold text-[var(--terravie-green)]">{item.content}</p>
-                  </div>
+                  {item.href ? (
+                    <a 
+                      href={item.href} 
+                      target={item.href.startsWith('http') ? "_blank" : undefined}
+                      rel={item.href.startsWith('http') ? "noopener noreferrer" : undefined}
+                      className="flex items-center gap-6 group cursor-pointer"
+                    >
+                      <div className={`w-14 h-14 rounded-2xl bg-white shadow-sm border border-[var(--terravie-green)]/5 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg ${item.color.replace('text', 'bg').replace('500', '50')}`}>
+                        <item.icon size={22} className={item.color} />
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-[var(--terravie-green-light)] uppercase tracking-[0.2em] mb-1">{item.title}</h4>
+                        <p className="text-base font-bold text-[var(--terravie-green)] group-hover:text-[var(--terravie-yellow)] transition-colors">{item.content}</p>
+                      </div>
+                    </a>
+                  ) : (
+                    <div className="flex items-center gap-6 group">
+                      <div className={`w-14 h-14 rounded-2xl bg-white shadow-sm border border-[var(--terravie-green)]/5 flex items-center justify-center flex-shrink-0 ${item.color.replace('text', 'bg').replace('500', '50')}`}>
+                        <item.icon size={22} className={item.color} />
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-[var(--terravie-green-light)] uppercase tracking-[0.2em] mb-1">{item.title}</h4>
+                        <p className="text-base font-bold text-[var(--terravie-green)]">{item.content}</p>
+                      </div>
+                    </div>
+                  )}
                 </motion.div>
               ))}
             </div>
